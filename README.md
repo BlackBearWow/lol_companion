@@ -1,7 +1,53 @@
-# Tauri + SvelteKit + TypeScript
+# LoL 컴패니언
 
-This template should help get you started developing with Tauri, SvelteKit and TypeScript in Vite.
+롤 클라이언트 옆에서 쓰는 개인/2인 랭크 참고 앱이다. 챔피언 분석, 챔피언 선택, 인게임을 한 창에서 본다. 승률과 추천 빌드는 [OP.GG](https://op.gg) 집계를 따른다.
 
-## Recommended IDE Setup
+## 다운로드
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
+[최신 릴리스](https://github.com/BlackBearWow/lol_companion/releases/latest)에서 `lol-companion.exe`를 받아 실행한다. 설치 과정은 없다. 새 버전도 같은 페이지에서 받아 기존 파일을 바꾸면 된다.
+
+서명이 없는 파일이라, 처음 실행할 때 Windows가 **PC를 보호했습니다**라고 막을 수 있다. **추가 정보**를 누른 뒤 **실행**을 누르면 켜진다.
+
+챔피언 분석은 롤 클라이언트가 꺼져 있어도 된다. 챔피언 선택과 인게임, 스펠·룬 적용은 클라이언트가 켜져 있어야 한다.
+
+## 사용법
+
+위쪽 메뉴는 스크롤해도 그 자리에 남는다. 오른쪽 끝에서 점멸을 D 또는 F에 둔다. 기본은 F다. 점멸이 있는 스펠은 고른 칸에 점멸이 들어가고, 화면에서는 왼쪽이 D, 오른쪽이 F다.
+
+서버, 티어, 패치는 챔피언 분석에서 고른다. 기본값은 한국, 골드+, 최신 패치다. 이 조건은 다시 켜도 유지되고, 챔피언 선택과 인게임도 같은 조건을 쓴다.
+
+### 챔피언 분석
+
+![챔피언 분석](docs/screenshots/%EC%B1%94%ED%94%BC%EC%96%B8%20%EB%B6%84%EC%84%9D.png)
+
+라인을 고르면 그 라인의 챔피언을 티어와 함께 보여 준다. 티어 옆 막대는 게임 길이 구간별 승률이다. 표에는 승률, 픽률, 밴률이 있다.
+
+챔피언을 누르면 상세로 바뀌고, 뒤로 가기로 목록에 돌아온다.
+
+![챔피언 분석 상세](docs/screenshots/%EC%B1%94%ED%94%BC%EC%96%B8%20%EB%B6%84%EC%84%9D%20%EC%83%81%EC%84%B81.png)
+
+상세에는 스펠 네 쌍, 스킬 순서, 룬 조합 네 개, 시작 아이템 두 개, 신발 다섯 개, 추천 아이템 빌드, 네 번째 아이템, 다섯 번째 아이템이 있다. 여기의 룬은 보기만 한다.
+
+![유리한 챔피언과 불리한 챔피언](docs/screenshots/%EC%B1%94%ED%94%BC%EC%96%B8%20%EB%B6%84%EC%84%9D%20%EC%83%81%EC%84%B82.png)
+
+아래쪽은 유리한 챔피언과 불리한 챔피언이다. 상대 승률이 50% 이상이면 유리한 쪽, 50% 미만이면 불리한 쪽에 둔다.
+
+### 챔피언 선택
+
+게임을 수락하면 챔피언 선택 화면으로 옮겨 간다. 선택 중에 프로그램을 켜거나, 게임이 시작된 뒤에 켜도 내 챔피언, 라인, 상대가 확정한 챔피언이 남는다. 선택을 놓쳤으면 진행 중인 게임의 참가자에서 읽는다.
+
+![챔피언 선택](docs/screenshots/%EC%B1%94%ED%94%BC%EC%96%B8%20%EC%84%A0%ED%83%9D.png)
+
+내 챔피언을 고르면 분석 상세와 같은 내용을 보여 주고, 그 스펠과 룬을 바로 롤 클라이언트에 넣는다. 고르는 중이든 확정이든 같다. 다른 스펠이나 룬을 누르면 그것으로 바뀐다. 룬은 라이엇 기본 페이지를 덮지 않고, `LoL 컴패니언`으로 시작하는 앱 전용 페이지 하나만 갱신한다.
+
+클라이언트가 라인을 주지 않으면 그 챔피언의 픽률이 가장 높은 라인을 쓰고, 그 화면에서 바꿀 수 있다. 상대 라인은 클라이언트가 주지 않으므로 화면에서 고른다.
+
+상대가 먼저 확정되면 그 챔피언을 누르고 라인을 정한 뒤, 그 라인에서 강한 챔피언을 승률 순으로 보여 준다. 목록에서 누르면 그 챔피언을 고른다. 이 목록은 내 챔피언을 확정하기 전까지 남고, 확정되면 상세만 남는다. 내가 고른 뒤에는 내 카운터에 있는 상대의 승률을 이름 아래에 보여 준다.
+
+### 인게임
+
+게임이 시작되면 인게임 화면으로 옮겨 간다.
+
+![인게임](docs/screenshots/%EC%9D%B8%EA%B2%8C%EC%9E%84.png)
+
+아군과 적군의 챔피언, 스펠, 닉네임, 라인, 솔로 랭크 티어, LP를 보여 준다. 클라이언트가 라인을 비워 보내면 그 칸은 비운다. 내 닉네임이 있으면 **DeepLOL 인게임 내용 보기**로 [DeepLOL](https://www.deeplol.gg) 인게임 페이지를 연다. 주소의 서버는 챔피언 분석에서 고른 서버다.
